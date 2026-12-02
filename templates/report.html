@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>readiness</title>
+<style>
+:root{
+  --ground:#EDF0EF;--surface:#F8FAF9;--ink:#1F2A2E;--muted:#56656B;--line:#D3DADB;
+  --proven:#2E6B57;--covered:#6F8798;--person:#B58A12;--person-ink:#7E600A;--gap:#B23A2B;--unseen:#C9D1D2;
+  --focus:#1F5FBF;
+  --head:"Bahnschrift","DIN Alternate","Barlow","Segoe UI",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --code:ui-monospace,"Cascadia Code",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#161B1E;--surface:#1E2529;--ink:#E4EAEC;--muted:#9AA8AE;--line:#2E383D;
+  --proven:#5FB394;--covered:#8FA6B6;--person:#D9B23E;--person-ink:#E3C25E;--gap:#E0705F;--unseen:#2B3438;--focus:#7FB0FF}}
+:root[data-theme="dark"]{
+  --ground:#161B1E;--surface:#1E2529;--ink:#E4EAEC;--muted:#9AA8AE;--line:#2E383D;
+  --proven:#5FB394;--covered:#8FA6B6;--person:#D9B23E;--person-ink:#E3C25E;--gap:#E0705F;--unseen:#2B3438;--focus:#7FB0FF}
+*{box-sizing:border-box}
+html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:32px clamp(20px,3vw,56px) 72px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+main{max-width:760px;min-width:0}.side{grid-column:2;max-width:760px;min-width:0}
+/* very wide screens: every check moves into a third column */
+@media (min-width:1700px){.wrap{max-width:2100px;grid-template-columns:220px minmax(0,760px) minmax(0,1fr)}.side{grid-column:3;grid-row:1;max-width:none}.side > h2:first-child{margin-top:0}}
+@media (max-width:820px){.wrap{grid-template-columns:1fr;gap:24px;padding:20px 16px 56px}}
+
+/* the column */
+.column{position:sticky;top:24px;align-self:start}
+@media (max-width:820px){.column{position:static}.side{grid-column:1}}
+.strata{display:flex;flex-direction:column;height:min(420px,calc(100vh - 260px));border-radius:6px 6px 2px 2px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.layer{display:block;width:100%;border:0;padding:0;margin:0;cursor:pointer;background:var(--c);flex:var(--w,1) 1 0;min-height:4px;
+  border-top:1px solid color-mix(in srgb,var(--ground) 55%,transparent);transition:filter .15s}
+.layer:first-child{border-top:0}
+.layer:hover,.layer:focus-visible{filter:brightness(1.12)}
+.layer.covered{background:repeating-linear-gradient(135deg,var(--covered) 0 5px,color-mix(in srgb,var(--covered) 55%,var(--surface)) 5px 9px)}
+.layer.unseen{background:repeating-linear-gradient(0deg,var(--unseen) 0 2px,transparent 2px 7px);cursor:default}
+.layer.dim{filter:saturate(.25) opacity(.45)}
+.surface-line{font:600 13px var(--head);color:var(--muted);display:flex;justify-content:space-between;margin:0 2px 6px}
+.legend{list-style:none;padding:0;margin:14px 0 0;font-size:14px;display:grid;gap:4px}
+.legend li{display:flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none;background:var(--c)}
+.sw.covered{background:repeating-linear-gradient(135deg,var(--covered) 0 3px,color-mix(in srgb,var(--covered) 55%,var(--surface)) 3px 6px)}
+.legend b{font-variant-numeric:tabular-nums;margin-left:auto;font-weight:600}
+@media (max-width:820px){
+  .strata{flex-direction:row;height:44px;border-radius:6px}
+  .layer{height:auto;width:auto;flex:var(--w,1) 1 0;border-top:0;border-left:1px solid color-mix(in srgb,var(--ground) 55%,transparent)}
+  .layer:first-child{border-left:0}
+  .legend{grid-template-columns:1fr 1fr;column-gap:16px}
+}
+
+/* main */
+.app{font:600 15px var(--head);color:var(--muted);margin:0}
+h1{font:700 clamp(30px,4.4vw,46px)/1.08 var(--head);font-stretch:semi-condensed;letter-spacing:-.01em;margin:6px 0 12px;max-width:22ch}
+.lede{font-size:18px;color:var(--ink);max-width:62ch;margin:0}
+.lede span{color:var(--muted)}
+h2{font:700 21px/1.25 var(--head);margin:44px 0 12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:24px}
+@media (max-width:560px){.split{grid-template-columns:1fr}}
+.split > div{background:var(--surface);padding:16px 18px}
+.split h3{font:600 15px var(--head);margin:0 0 2px;color:var(--muted)}
+.split .big{font:700 26px/1.2 var(--head);font-variant-numeric:tabular-nums}
+.split p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
+.todo{margin:10px 0 0;padding-left:1.1rem;font-size:14.5px;display:grid;gap:6px}
+.todo li::marker{color:var(--person)}
+.split details summary{cursor:pointer;margin-top:10px;font:600 14.5px var(--head);color:var(--ink);min-height:32px;display:flex;align-items:center}
+.split details[open] summary{display:none}
+
+/* steps: a real sequence */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:0}
+ol.steps > li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+ol.steps > li:first-child{border-top:0;padding-top:4px}
+ol.steps > li::before{content:counter(s);font:700 18px/32px var(--head);text-align:center;width:32px;height:32px;border-radius:50%;
+  border:1.5px solid var(--ink)}
+.steps h3{margin:3px 0 4px;font:600 17px var(--head)}
+.steps p{margin:0;color:var(--muted);max-width:64ch}
+.steps .who{font-size:14px;color:var(--ink);margin-top:6px}
+.who .you{color:var(--person-ink);font-weight:600}
+.who .agent{color:var(--proven);font-weight:600}
+
+/* level picker */
+.levels{display:inline-flex;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:3px;gap:3px;flex-wrap:wrap}
+.levels button{font:600 15px var(--head);border:0;background:transparent;color:var(--ink);padding:8px 16px;border-radius:6px;cursor:pointer;min-height:40px}
+.levels button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.levels button small{font:inherit;font-weight:400;opacity:.75}
+.forecast{margin-top:14px;max-width:72ch}
+.compare{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.compare th,.compare td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--line)}
+.compare thead th{border-top:0;font:600 15px var(--head);padding-bottom:6px}
+.compare tbody th{font-weight:500;color:var(--muted);width:22%;padding-left:0}
+.compare .sel{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.compare thead .sel{border-radius:6px 6px 0 0}
+.compare .night{color:var(--person-ink);font-weight:600}
+@media (max-width:620px){.compare td:not(.sel),.compare thead th:not(.sel):not(:first-child){display:none}.compare tbody th{width:38%}}
+.layer.unseen{display:flex;align-items:center;justify-content:center;text-align:center;font:500 12.5px/1.3 var(--body);color:var(--muted);padding:6px}
+.layer.unseen span{background:var(--surface);padding:2px 6px;border-radius:4px}
+.forecast p{margin:6px 0}
+.adds{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.adds b{font-variant-numeric:tabular-nums}
+
+/* checks */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.filters button{font:500 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:6px 12px 6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.filters button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.filters .sw{width:11px;height:11px}
+.checks{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.checks > li{border-bottom:1px solid var(--line)}
+.checks details > summary{list-style:none;display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:baseline;padding:13px 4px;cursor:pointer}
+.checks details > summary::-webkit-details-marker{display:none}
+.checks summary .mark{width:12px;height:12px;border-radius:3px;background:var(--c);transform:translateY(1px)}
+.checks summary .mark.covered{background:repeating-linear-gradient(135deg,var(--covered) 0 3px,color-mix(in srgb,var(--covered) 55%,var(--surface)) 3px 6px)}
+.checks summary .t{font-weight:550}
+.checks summary .s{font-size:14px;color:var(--muted);white-space:nowrap}
+.checks details[open] > summary .t{color:var(--ink)}
+.detail{padding:0 4px 16px 28px;max-width:72ch}
+.detail p{margin:4px 0}
+.detail .why{color:var(--muted)}
+.tech{margin-top:10px;font-size:14px;border-left:2px solid var(--line);padding-left:12px}
+.tech code{font:13px var(--code);background:color-mix(in srgb,var(--line) 45%,transparent);padding:1px 5px;border-radius:4px;word-break:break-word}
+.tech dt{color:var(--muted);float:left;width:84px;clear:left}
+.tech dd{margin:0 0 4px 84px}
+@media (max-width:560px){.tech dt{float:none;width:auto}.tech dd{margin-left:0}}
+.empty{color:var(--muted);padding:16px 4px}
+footer{margin-top:48px;font-size:13.5px;color:var(--muted);max-width:72ch}
+.theme{position:fixed;right:14px;bottom:14px;font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.problems .probs{margin-top:16px;border:1px solid var(--gap);border-radius:8px;padding:10px 14px;background:color-mix(in srgb,var(--gap) 8%,var(--surface))}
+.problems summary{cursor:pointer;font-weight:600;color:var(--gap)}
+.problems ul{margin:8px 0 0;padding-left:1.2rem;font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="column" aria-label="All checks as layers">
+    <div class="surface-line"><span>Needs work</span><span id="depth-label"></span></div>
+    <div class="strata" id="strata"></div>
+    <div class="surface-line" style="margin-top:6px"><span>Bedrock: proven checks settle here</span></div>
+    <ul class="legend" id="legend"></ul>
+  </aside>
+
+  <main>
+    <p class="app" id="meta"></p>
+    <h1 id="headline"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="problems" id="problems"></div>
+
+    <div class="split" role="group" aria-label="Who does what" id="split"></div>
+
+    <h2>What to do next</h2>
+    <ol class="steps" id="steps"></ol>
+
+    <h2>Choose how far to go</h2>
+    <div class="levels" role="group" aria-label="Level" id="levels"></div>
+    <div class="forecast" id="forecast" aria-live="polite"></div>
+
+    <footer id="footer"></footer>
+  </main>
+  <section class="side" aria-label="Every check">
+    <h2>Every check</h2>
+    <div class="filters" id="filters" role="group" aria-label="Show"></div>
+    <ul class="checks" id="checks"></ul>
+  </section>
+</div>
+<button class="theme" id="theme" type="button">Dark</button>
+<noscript><p style="padding:16px">This report needs JavaScript to draw. The same content is in BASELINE.md.</p></noscript>
+
+<script id="bedrock-data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("bedrock-data").textContent);
+const STATUS = {
+  proven:  {label:"Proven",      c:"var(--proven)",  hint:"Broken on purpose in a throwaway copy, and its test caught it."},
+  covered: {label:"Has a test",  c:"var(--covered)", hint:"A test exists but hasn't been proven to catch a break yet."},
+  person:  {label:"Yours to do", c:"var(--person)",  hint:"Only a person can check or sign this off."},
+  gap:     {label:"Gap",         c:"var(--gap)",     hint:"Nothing protects or tests this yet."},
+  regressed:{label:"Came undone", c:"var(--gap)",    hint:"This used to pass and now fails. Fix it first."},
+  na:      {label:"Doesn't apply", c:"var(--unseen)", hint:"Doesn't apply to this app, with the reason written down."},
+};
+const ORDER = ["regressed","gap","person","covered","proven","na"];
+let filter = null, level = D.recommended;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function strata(){
+  const el = $("#strata"); el.innerHTML = "";
+  const rows = D.checks.filter(r=>r[1]!=="na").sort((a,b)=>ORDER.indexOf(a[1])-ORDER.indexOf(b[1]));
+  /* one layer per state, sized by how many checks it holds, so the column always fits */
+  ORDER.filter(k=>k!=="na" && rows.some(r=>r[1]===k)).forEach(k=>{
+    const n = rows.filter(r=>r[1]===k).length;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "layer "+k+(filter && filter!==k?" dim":"");
+    b.style.setProperty("--c",STATUS[k].c); b.style.setProperty("--w", n);
+    b.setAttribute("aria-label",`${STATUS[k].label}: ${n}. Show only these`);
+    b.setAttribute("aria-pressed", filter===k);
+    b.title = `${STATUS[k].label}: ${n}`;
+    b.onclick = ()=>{ filter = filter===k ? null : k; render(); document.getElementById("checks").scrollIntoView({block:"start"}); };
+    el.appendChild(b);
+  });
+  const L = D.levels[level];
+  const extra = Math.max(0, (L ? L.checks : 0) - D.checks.length);
+  if (extra > 0){
+    const u = document.createElement("div");
+    u.className="layer unseen"; u.style.setProperty("--w", Math.min(extra/4, rows.length/3));
+    u.setAttribute("role","img"); u.setAttribute("aria-label",`${extra} more checks at ${level}, not assessed yet`);
+    u.title = `${extra} more checks at ${level}, not assessed yet`;
+    u.innerHTML = `<span>${extra} more checks at ${level}, not looked at yet</span>`;
+    el.appendChild(u);
+  }
+  $("#depth-label").textContent = (L ? L.checks : D.checks.length)+" checks";
+}
+function counts(){ const c={}; D.checks.forEach(r=>c[r[1]]=(c[r[1]]||0)+1); return c; }
+function legend(){
+  const c = counts();
+  const shown = ORDER.filter(k=>c[k] || ["proven","covered","person","gap"].includes(k));
+  $("#legend").innerHTML = shown.slice().reverse().map(k=>
+    `<li><span class="sw ${k}" style="--c:${STATUS[k].c}"></span>${STATUS[k].label}<b>${c[k]||0}</b></li>`).join("");
+  $("#filters").innerHTML = `<button type="button" data-f="" aria-pressed="${!filter}">All ${D.checks.length}</button>` +
+    ORDER.filter(k=>c[k]).map(k=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}"><span class="sw ${k}" style="--c:${STATUS[k].c}"></span>${STATUS[k].label} ${c[k]}</button>`).join("");
+  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{filter=b.dataset.f||null;render()});
+}
+function list(){
+  const rows = D.checks.filter(r=>!filter||r[1]===filter).sort((a,b)=>ORDER.indexOf(a[1])-ORDER.indexOf(b[1]));
+  $("#checks").innerHTML = rows.length ? rows.map(([id,st,title,why,cmds,note])=>`
+    <li id="c-${esc(id)}"><details><summary><span class="mark ${st}" style="--c:${STATUS[st].c}"></span>
+      <span class="t">${esc(title)}</span><span class="s">${STATUS[st].label}</span></summary>
+      <div class="detail">${why?`<p class="why">${esc(why)}</p>`:""}
+        <dl class="tech"><dt>Check</dt><dd><code>${esc(id)}</code></dd>
+        <dt>Status</dt><dd>${STATUS[st].hint}</dd>
+        ${cmds.length?`<dt>Test</dt><dd>${cmds.map(c=>`<code>${esc(c)}</code>`).join(" ")}</dd>`:""}
+        ${note?`<dt>Notes</dt><dd>${esc(note)}</dd>`:""}</dl></div></details></li>`).join("")
+    : `<li class="empty">No checks with this status.</li>`;
+}
+function forecast(){
+  $("#levels").innerHTML = ["light","standard","full"].map(k=>{
+    const L = D.levels[k]; const tag = k===D.level ? (L.state==="done"?"done":"current") : (k===D.recommended?"recommended":"");
+    return `<button type="button" data-level="${k}" aria-pressed="${k===level}">${k[0].toUpperCase()+k.slice(1)}${tag?` <small>${tag}</small>`:""}</button>`;
+  }).join("");
+  document.querySelectorAll("#levels button").forEach(b=>b.onclick=()=>{level=b.dataset.level;render()});
+  const L = D.levels[level], ks = ["light","standard","full"];
+  const rows = [["What it does","does"],["Checks","checks"],["Your code","code"],["Agent time","agent"],["Your time","you"],["Run it","run"],["Best for","when"]];
+  const cell = (k,f) => { const v = D.levels[k].compare[f]; return `<td class="${k===level?"sel":""}${f==="run"&&/^Overnight/.test(v)?" night":""}">${esc(v)}</td>`; };
+  $("#forecast").innerHTML = `<p>${esc(L.text)}</p><table class="compare"><thead><tr><th></th>${ks.map(k=>`<th class="${k===level?"sel":""}" scope="col">${k[0].toUpperCase()+k.slice(1)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([lab,f])=>`<tr><th scope="row">${lab}</th>${ks.map(k=>cell(k,f)).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function openCheck(id){
+  if (filter){ filter=null; render(); }
+  const li = document.getElementById("c-"+id); if(!li) return;
+  const d = li.querySelector("details"); d.open = true;
+  li.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"});
+  d.querySelector("summary").focus({preventScroll:true});
+}
+function head(){
+  document.title = `${D.app}: readiness`;
+  $("#meta").textContent = `${D.app}  /  stage ${D.stage}, ${D.stage_name}  /  ${D.level} level, ${D.date}`;
+  $("#headline").textContent = D.headline;
+  $("#lede").innerHTML = esc(D.lede) + (D.lede_more ? ` <span>${esc(D.lede_more)}</span>` : "");
+  $("#problems").innerHTML = D.problems.length ? `<details class="probs"><summary>${D.problems.length} problem${D.problems.length>1?"s":""} in BASELINE.md to fix</summary><ul>${D.problems.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details>` : "";
+  const todo = it => { if(!it || !it.length) return ""; const li = x=>`<li>${esc(x)}</li>`, n = 6;
+    return `<ol class="todo">${it.slice(0,n).map(li).join("")}</ol>` + (it.length>n ? `<details><summary>Show all ${it.length}</summary><ol class="todo" start="${n+1}">${it.slice(n).map(li).join("")}</ol></details>` : ""); };
+  $("#split").innerHTML = [D.you, D.agent].map(p=>`<div><h3>${esc(p.title)}</h3><div class="big">${esc(p.big)}</div><p>${esc(p.text)}</p>${todo(p.items)}</div>`).join("");
+  $("#steps").innerHTML = D.steps.map(s=>`<li><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+    <div class="who"><span class="${s.who==="you"?"you":"agent"}">${s.who==="you"?"You":"Agent"}</span>, ${esc(s.when)}</div></div></li>`).join("");
+  $("#footer").textContent = `Made by bedrock ${D.bedrock} from BASELINE.md (checklist ${D.checklist}; this baseline is on ${D.baseline_checklist || "?"}), ${D.generated}. Times are ranges from real runs; bugs found along the way add time, and finding them is the point.`;
+}
+function render(){ strata(); legend(); list(); forecast(); }
+$("#theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark?"light":"dark"; $("#theme").textContent = dark?"Dark":"Light";};
+if (matchMedia("(prefers-color-scheme: dark)").matches) $("#theme").textContent="Light";
+head(); render();
+</script>
+</body>
+</html>

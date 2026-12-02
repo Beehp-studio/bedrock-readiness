@@ -1,0 +1,27 @@
+{
+  "_reviewed": "2026-11-20: read against the SKILL.md description by hand; all 20 expected outcomes match.",
+  "_about": "Hand-written trigger checks: should_trigger true means bedrock should load. Review by reading, or run with skill-creator's eval tooling when usage allows.",
+  "queries": [
+    {"q": "This tray app I use every day is getting serious, what should it have before I rely on it?", "should_trigger": true},
+    {"q": "We're opening sign-ups next week, what's missing?", "should_trigger": true},
+    {"q": "Is this ready to launch?", "should_trigger": true},
+    {"q": "Give me a production readiness checklist for this Worker", "should_trigger": true},
+    {"q": "I'm adding Stripe payments to the app", "should_trigger": true},
+    {"q": "Run the weekly regression sweep", "should_trigger": true},
+    {"q": "This repo has no BASELINE.md, set it up", "should_trigger": true},
+    {"q": "Before we submit to the App Store, what do we need?", "should_trigger": true},
+    {"q": "Testers start using the share links on Monday", "should_trigger": true},
+    {"q": "bedrock this project", "should_trigger": true},
+    {"q": "Turn this script into a proper desktop app with an installer", "should_trigger": true},
+    {"q": "Fix the off-by-one in the pagination", "should_trigger": false},
+    {"q": "Write me a quick script to rename these files", "should_trigger": false},
+    {"q": "Make a mock of the settings page", "should_trigger": false},
+    {"q": "Review this PR", "should_trigger": false},
+    {"q": "Why is this test flaky?", "should_trigger": false},
+    {"q": "Explain how rate limiting works", "should_trigger": false},
+    {"q": "Add a dark mode toggle", "should_trigger": false},
+    {"q": "Summarise this video", "should_trigger": false},
+    {"q": "Prototype three versions of the header", "should_trigger": false}
+  ]
+}
+

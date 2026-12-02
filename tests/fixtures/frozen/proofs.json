@@ -1,0 +1,17 @@
+{
+  "SEC-5@any": {
+    "result": "proven",
+    "command": "python -m unittest tests.test_limit",
+    "break": ".bedrock/breaks/SEC-5.patch",
+    "patch_sha256": "c99884f20ec0d3fd1954fc37311ceaba7e57ba72606268604a0340644bf444a1",
+    "sha": "6198a9a7e55555afc102b923b5068bb167cb15d5",
+    "files": {
+      "app.py": "db7954ae1658b3fbf18610a355f17c0921f3b5b1f94dc475c35f42ba5d860185",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/test_limit.py": "cd8e89213ff48ead6fcdf3730879ffc0bc437ec510a86e6e757735da9aa6d58b"
+    },
+    "seconds": 2.8,
+    "date": "2026-11-20",
+    "bedrock": "2.8"
+  }
+}

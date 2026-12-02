@@ -1,0 +1,4 @@
+# Every text file is LF in the repository and in every checkout, so its bytes are the same on every machine.
+* text=auto eol=lf
+# A break patch is applied byte for byte: git must never convert its line endings.
+*.patch -text

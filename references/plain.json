@@ -1,0 +1,360 @@
+{
+ "_about": "Plain-language title, reason and (for checks only a person can do) the action, used by report.py. Checks not listed show their checklist wording.",
+ "SEC-1": [
+  "No secret keys in the code or its history",
+  "A key committed once stays in the history and can be found by anyone with a copy."
+ ],
+ "SEC-3": [
+  "Dependencies are pinned and checked",
+  "Every package version is fixed, so an update can't slip in unnoticed."
+ ],
+ "SEC-5": [
+  "Failures leave things safe",
+  "An error never lets someone in, skips a check or leaves a file half-written."
+ ],
+ "LOC-1": [
+  "Only this computer can reach the app's server",
+  "Other devices on the network can't talk to it unless they're paired."
+ ],
+ "INP-1": [
+  "Bad input gets a clear message, not a crash",
+  "Odd names, broken files, a full drive or no network all end in a plain message."
+ ],
+ "MEM-3": [
+  "Caches can't grow forever",
+  "Memory stays bounded however long the app runs."
+ ],
+ "EXIT-1": [
+  "Closing the app ends everything it started",
+  "No helper or server keeps running after you quit."
+ ],
+ "DATA-1": [
+  "Backups can actually be restored",
+  "A backup that has never been restored is a hope, not a backup.",
+  "Restore one backup into a spare folder and check everything comes back"
+ ],
+ "REL-1": [
+  "Tests run on every change",
+  "A test that only runs sometimes misses the day something breaks."
+ ],
+ "ABU-1": [
+  "Every action has a rate limit",
+  "Limits count per address and per target, so one person can't flood an account, code or link."
+ ],
+ "ABU-3": [
+  "Refusals say when to try again",
+  "Clients wait and retry politely instead of hammering the server."
+ ],
+ "ABU-11": [
+  "Oversized requests are refused before they're read",
+  "Someone can't send a huge upload just to use up memory."
+ ],
+ "AUTH-1": [
+  "Passwords are stored safely",
+  "Passwords are hashed slowly, so a stolen database doesn't give them away; passkeys are offered."
+ ],
+ "AUTH-5": [
+  "Sign-in doesn't reveal who has an account",
+  "Sign-up, sign-in and reset look the same either way; reset links expire."
+ ],
+ "AUTHZ-1": [
+  "People can only see their own data",
+  "Every route is tested: one user can't read or change another's."
+ ],
+ "AUTHZ-3": [
+  "Everything needs sign-in unless it's meant to be public",
+  "New routes start locked, and the public ones are an explicit list."
+ ],
+ "WEB-2": [
+  "Database queries can't be hijacked",
+  "Input never becomes part of a query (SQL or NoSQL injection)."
+ ],
+ "WEB-3": [
+  "Other websites can't act in the app for you",
+  "A page you visit elsewhere can't press buttons or read data in the app."
+ ],
+ "WEB-4": [
+  "Fetching a link can't reach your own network",
+  "When the app downloads a link someone gives it, the link can't point at internal machines."
+ ],
+ "WEB-5": [
+  "Imported files can't blow up or escape their folder",
+  "A tiny zip that unpacks to gigabytes, or a path with ../ in it, is handled safely."
+ ],
+ "WEB-7": [
+  "Text from users can't run as code in the page",
+  "A name or caption containing script is shown as text, never run."
+ ],
+ "WEB-8": [
+  "Nothing runs commands or loads data it shouldn't",
+  "Input never reaches a shell, a template or an unsafe loader."
+ ],
+ "WEB-9": [
+  "Connections are encrypted",
+  "Everything goes over https, with no plain-http pages or mixed content."
+ ],
+ "WEB-10": [
+  "Incoming webhooks are really from the sender",
+  "Each webhook is checked by signature and processed only once."
+ ],
+ "PRIV-2": [
+  "Logs hold no personal details",
+  "Logs get shared when people ask for help, so they carry no emails, paths or tokens."
+ ],
+ "OBS-1": [
+  "Errors reach the developer",
+  "When something breaks for a user, the developer finds out without waiting for an email."
+ ],
+ "COST-1": [
+  "A spending limit is set",
+  "A runaway build or a busy month can't send a surprise bill.",
+  "Set a monthly spending limit or alert with each paid service, including CI"
+ ],
+ "LEGAL-1": [
+  "Terms and privacy policy match the app",
+  "What the policy says is what the app actually does, in plain words.",
+  "Read the terms and privacy page and confirm they match what the app does"
+ ],
+ "MONEY-1": [
+  "Payments can't double-charge",
+  "Double buys, refunds and paid access ending are all tested."
+ ],
+ "SEC-6": [
+  "An independent security review",
+  "Someone outside the project has tried to break in, and the fixes are merged.",
+  "Book an independent security review and plan time for its fixes"
+ ],
+ "REL-4": [
+  "A bad release can be undone in minutes",
+  "The steps to roll back are written down and have been tried.",
+  "Roll back one release on purpose and note how long it took"
+ ],
+ "OPS-1": [
+  "There's a plan for when things go wrong",
+  "An incident plan, and a place users can see the status.",
+  "Write a short plan for outages and pick where users can see the status"
+ ],
+ "AI-1": [
+  "Hidden instructions can't steer the AI",
+  "Text inside files, pages or messages can't change what the AI does."
+ ],
+ "AI-5": [
+  "AI use is capped per person",
+  "Tokens, requests and cost have daily limits per user."
+ ],
+ "EXIT-5": [
+  "Logs, caches and backups can't fill the disk",
+  "Each has a size or count limit, and old ones are removed."
+ ],
+ "EXIT-6": [
+  "A crash doesn't leave helpers running",
+  "If the app is killed, everything it started notices and stops."
+ ],
+ "DEV-1": [
+  "Dev servers are reused and stopped",
+  "Nothing an agent or a developer starts is left running and eating memory."
+ ],
+ "DEV-4": [
+  "Test browsers start one way only",
+  "One helper starts every test browser, one at a time, so a test run can't lock the computer's account or leave browsers behind."
+ ],
+ "DEV-5": [
+  "Agents and automation have a usage budget",
+  "A written rule says when helper agents and long loops may run, so a session can't burn the month's allowance."
+ ],
+ "SEC-14": [
+  "Every secret is on the list",
+  "A new key can't ship unless the list says what it unlocks and how to replace it."
+ ],
+ "SEC-15": [
+  "A leaked key is replaced, not hidden",
+  "A key pasted into a chat or a ticket is public. Chats are scanned, and anything found is replaced the same day."
+ ],
+ "SEC-16": [
+  "No secret keys in the page or the app",
+  "Anything sent to a browser or packed into an app can be read by anyone, so paid keys stay on the server."
+ ],
+ "SEC-17": [
+  "Tokens are compared safely and stored hashed",
+  "A stolen database doesn't hand out working reset links or keys."
+ ],
+ "SEC-18": [
+  "New packages are checked before they're trusted",
+  "A package can't run its own code on install by default, and brand-new versions wait a few days."
+ ],
+ "SEC-19": [
+  "Known security holes are fixed on a deadline",
+  "Serious ones within a week, the rest by a written date."
+ ],
+ "NET-2": [
+  "Other services' answers are treated with care",
+  "A bad or huge answer from an outside service breaks one feature, not the app."
+ ],
+ "NET-3": [
+  "Secure connections are always verified",
+  "Nothing switches off the check that the other end is who it says it is."
+ ],
+ "REL-11": [
+  "Each change is tested once, cheaply",
+  "Tests run on the owner's own runner, older runs cancel, and a deploy reuses the pass, so CI minutes don't run out."
+ ],
+ "REL-12": [
+  "The owner's computer never runs strangers' code",
+  "A CI runner on the owner's machine skips pull requests from outside and is only used where nobody else can push."
+ ],
+ "REL-13": [
+  "A stuck CI job can't run for hours",
+  "Every job has a time limit, so a hang can't use up the month's minutes."
+ ],
+ "REL-14": [
+  "The release branch is protected",
+  "No force-push or delete, and the list of who can push is written down."
+ ],
+ "REL-15": [
+  "Risky changes get a second reader",
+  "A security scan on every change, and a fresh pair of eyes on sign-in, payments and secrets."
+ ],
+ "EXIT-7": [
+  "Tests and dev scripts clean up after themselves",
+  "Every server, browser and helper a test run starts is stopped when it ends, even when a test fails."
+ ],
+ "MEM-6": [
+  "A test fails if memory use grows",
+  "A leak can't come back unnoticed: the suite holds a real workload to a written number."
+ ],
+ "MEM-7": [
+  "Memory is given back, and small machines cope",
+  "After a big job the app returns to idle within a minute, and it checks free memory before starting one."
+ ],
+ "PERF-3": [
+  "A test fails if the app gets slow",
+  "The heaviest action is timed against a written number on every change."
+ ],
+ "ABU-14": [
+  "Emails and texts the app sends are capped",
+  "Per person, per sender and per day, so nobody can use the app to spam someone or run up the bill."
+ ],
+ "AUTH-7": [
+  "Sign-in tokens are checked in full",
+  "A forged, expired or borrowed token, or a tampered Google or Apple sign-in, is refused."
+ ],
+ "AUTH-8": [
+  "Account changes are confirmed and announced",
+  "A new email has to be proven, and the old one is told, so a thief can't quietly take over."
+ ],
+ "AUTHZ-4": [
+  "People can't change fields that aren't theirs",
+  "Nobody can make themselves an admin or a paying user by adding a field to a request."
+ ],
+ "WEB-11": [
+  "The app gives nothing away",
+  "No error details, hidden files or leftover pages for a stranger to learn from."
+ ],
+ "PRIV-5": [
+  "Pages load nothing from other companies",
+  "Fonts and scripts come from the app's own address, so no outside company sees who visits."
+ ],
+ "PRIV-6": [
+  "Private pages are never cached for the next person",
+  "What one person sees can't be stored and shown to someone else, and private details never ride in a link."
+ ],
+ "API-2": [
+  "One person's request can't leak into the next",
+  "The server keeps nothing about a request where the next request could find it."
+ ],
+ "COST-2": [
+  "The worst possible bill is known and capped",
+  "Every paid service has an alert and a limit, and the cost of a flood is written down.",
+  "Read the list of paid services and their limits, and set any cap only you can set"
+ ],
+ "OPS-10": [
+  "Everything public is on a list",
+  "No forgotten test address, old version or debug page is left open."
+ ],
+ "OPS-11": [
+  "Every incident ends in a write-up and a new check",
+  "What went wrong, why, and what now stops it happening again.",
+  "Read the short write-up of each incident and confirm the fix"
+ ],
+ "AI-9": [
+  "AI use can't run away",
+  "Every model call and loop has a limit, and a daily ceiling stops spending and tells the owner."
+ ],
+ "WEBMEM-2": [
+  "Long lists and pictures stay light on a phone",
+  "Only what's on screen is loaded, and pictures are sized for the screen."
+ ],
+ "A11Y-8": [
+  "Pages have real structure",
+  "Headings, landmarks and titles let a screen reader or keyboard user find their way."
+ ],
+ "A11Y-9": [
+  "Nothing depends on colour, hover or a timer alone",
+  "Moving things can be paused, pop-ups can be dismissed, and time limits warn first."
+ ],
+ "A11Y-10": [
+  "Actions are predictable and can be undone",
+  "Nothing happens by surprise, and anything costly or permanent asks first or can be undone."
+ ],
+ "MOB-1": [
+  "The phone app talks only to its own servers",
+  "Always encrypted, and outside links open in the phone's browser, not inside the app."
+ ],
+ "MOB-2": [
+  "Links and shares into the app are treated with care",
+  "A link from outside can't sign in, pay or delete on its own."
+ ],
+ "MOB-3": [
+  "Nothing private leaks from the phone",
+  "No secrets in the app package, backups, logs or the app-switcher picture."
+ ],
+ "MOB-4": [
+  "Old app versions can be switched off",
+  "The server can ask for an update, so an unsafe version doesn't linger."
+ ],
+ "LEGAL-8": [
+  "The terms say who the app is for",
+  "The minimum age is written, sign-up asks, and no face or fingerprint data is kept without consent.",
+  "Confirm the minimum age in the terms and that nothing is kept from children"
+ ],
+ "AUTH-9": [
+  "Password rules are sensible",
+  "Long passwords are welcome, nothing is silently cut short, and there are no \"one capital, one digit\" rules."
+ ],
+ "REL-16": [
+  "Who can run code on the owner's computer is written down",
+  "The list of people who can push to a repo with a runner on the owner's machine is read and dated."
+ ],
+ "MEM-1": [
+  "A memory budget is written down, in numbers",
+  "How much memory the app may use, idle and working, on an ordinary laptop or phone."
+ ],
+ "MEM-2": [
+  "Memory use is measured against the budget",
+  "Ten minutes idle and ten in use, sampled every 30 seconds: under the budget and flat."
+ ],
+ "PERF-1": [
+  "Pages load fast on a mid-range phone",
+  "The three Web Vitals are met, and the page's weight has a limit."
+ ],
+ "PERF-2": [
+  "Start-up and main actions are timed",
+  "Usable within seconds of opening, and every action answers at once."
+ ],
+ "WEBMEM-1": [
+  "A page left open doesn't grow",
+  "Memory stays under its budget after ten minutes, and nothing runs while the tab is hidden."
+ ],
+ "API-1": [
+  "Requests stay cheap as data grows",
+  "A fixed, small number of database queries per request, indexed, with pages of results."
+ ],
+ "UX-3": [
+  "Slow actions answer at once",
+  "A press is acknowledged within a tenth of a second, a wait shows progress, and a failure offers a retry."
+ ],
+ "A11Y-7": [
+  "Pages reflow, say their language, and caption their media",
+  "Usable at phone width and double text size; audio and video have captions or a text version."
+ ]
+}

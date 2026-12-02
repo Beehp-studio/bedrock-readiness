@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All apps: readiness</title>
+<style>
+:root{
+  --ground:#EDF0EF;--surface:#F8FAF9;--ink:#1F2A2E;--muted:#56656B;--line:#D3DADB;
+  --proven:#2E6B57;--covered:#6F8798;--person:#B58A12;--gap:#B23A2B;--focus:#1F5FBF;
+  --head:"Bahnschrift","DIN Alternate","Barlow","Segoe UI",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#161B1E;--surface:#1E2529;--ink:#E4EAEC;--muted:#9AA8AE;--line:#2E383D;
+  --proven:#5FB394;--covered:#8FA6B6;--person:#D9B23E;--gap:#E0705F;--focus:#7FB0FF}}
+*{box-sizing:border-box}html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 var(--body)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
+main{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+.meta{font:600 15px var(--head);color:var(--muted);margin:0}
+h1{font:700 clamp(28px,4vw,40px)/1.1 var(--head);font-stretch:semi-condensed;margin:6px 0 10px;max-width:24ch}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 24px}
+ul.apps{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.apps li{border-bottom:1px solid var(--line)}
+.apps a{display:grid;grid-template-columns:minmax(120px,180px) 1fr auto;gap:18px;align-items:center;padding:16px 4px;color:inherit;text-decoration:none}
+.apps a:hover .name{text-decoration:underline}
+.name{font:700 19px var(--head)}
+.sub{font-size:14px;color:var(--muted)}
+.band{display:flex;height:14px;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:var(--surface);margin-bottom:6px}
+.band i{display:block;height:100%}
+.band .covered{background:repeating-linear-gradient(135deg,var(--covered) 0 4px,color-mix(in srgb,var(--covered) 55%,var(--surface)) 4px 7px)}
+.head{font-size:15px}
+.state{font:600 14px var(--head);white-space:nowrap}
+.state.attention{color:var(--gap)}.state.holds{color:var(--proven)}.state.open{color:var(--muted)}
+@media (max-width:640px){.apps a{grid-template-columns:1fr;gap:6px}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:16px 0 0;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
+footer{margin-top:36px;font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <p class="meta" id="meta"></p>
+  <h1 id="headline"></h1>
+  <p class="lede">Each band shows one app's checks, from proven bedrock on the left to gaps on the right. Open an app for its next steps.</p>
+  <ul class="apps" id="apps"></ul>
+  <div class="legend"><span style="--c:var(--proven)">Proven</span><span style="--c:var(--covered)">Has a test</span><span style="--c:var(--person)">Yours to do</span><span style="--c:var(--gap)">Gap or came undone</span></div>
+  <footer id="footer"></footer>
+</main>
+<script id="bedrock-data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("bedrock-data").textContent);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STATE = {attention:["Needs attention","attention"], "open-items":["Work in progress","open"], holds:["Holds","holds"],
+  "no-baseline":["Not checked yet","open"], skipped:["Skipped","open"]};
+const need = D.apps.filter(a=>a.state==="attention").length;
+document.getElementById("meta").textContent = `Sweep of ${D.date}`;
+document.getElementById("headline").textContent = need ? `${need} of ${D.apps.length} apps need attention.` : `Nothing came undone across ${D.apps.length} apps.`;
+document.getElementById("apps").innerHTML = D.apps.map(a=>{
+  const c = a.counts || {}, total = ["proven","covered","person","gap"].reduce((n,k)=>n+(c[k]||0),0) || 1;
+  const band = ["proven","covered","person","gap"].map(k=>c[k]?`<i class="${k}" style="width:${100*c[k]/total}%;background:var(--${k})"></i>`:"").join("");
+  const [label, cls] = STATE[a.state] || [a.state, "open"];
+  const inner = `<div><div class="name">${esc(a.name)}</div><div class="sub">${a.stage!=null?`stage ${a.stage}`:"no baseline"}${a.level?`, ${esc(a.level)} level`:""}</div></div>
+    <div>${a.counts?`<div class="band" role="img" aria-label="${c.proven||0} proven, ${c.covered||0} with a test, ${c.person||0} yours, ${c.gap||0} gaps">${band}</div>`:""}<div class="head">${esc(a.headline||"")}</div></div>
+    <div class="state ${cls}">${label}</div>`;
+  return `<li>${a.page?`<a href="${esc(a.page)}">${inner}</a>`:`<a>${inner}</a>`}</li>`;
+}).join("");
+document.getElementById("footer").textContent = `Made by bedrock ${D.bedrock}. The weekly sweep re-runs every proof on each app's main branch and changes nothing in the apps.`;
+</script>
+</body>
+</html>

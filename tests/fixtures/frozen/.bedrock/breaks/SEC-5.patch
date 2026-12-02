@@ -1,0 +1,10 @@
+diff --git a/app.py b/app.py
+index 0000000..1111111 100644
+--- a/app.py
++++ b/app.py
+@@ -1,4 +1,4 @@
+-LIMIT = 3
++LIMIT = 1000
+ _counts = {}
+ 
+ 

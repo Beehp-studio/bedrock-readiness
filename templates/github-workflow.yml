@@ -1,0 +1,47 @@
+# bedrock in CI (GitHub Actions). Copy to .github/workflows/bedrock.yml and adjust.
+# - On pull requests: lint the baseline and break-check the checks whose files changed.
+# - Weekly: re-prove every tested pass and fail the run if any regressed.
+# It runs bedrock's scripts from a pinned copy of the skill; set BEDROCK_SKILL_REPO / BEDROCK_SKILL_REF to where you keep it.
+name: bedrock
+on:
+  pull_request:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read          # bedrock never needs write access
+jobs:
+  bedrock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BEDROCK_RESULTS: ${{ runner.temp }}/bedrock-results
+      BEDROCK_TMP: ${{ runner.temp }}/bedrock-tmp
+    steps:
+      - uses: actions/checkout@v4            # pin to a commit SHA in production (REL-7)
+        with:
+          fetch-depth: 0                     # proofs are checked against commit history
+          persist-credentials: false         # no token left in .git/config for proofs to find
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get bedrock
+        run: git clone --depth 1 --branch "${BEDROCK_SKILL_REF:-main}" "${BEDROCK_SKILL_REPO}" "$RUNNER_TEMP/bedrock"
+        env:
+          BEDROCK_SKILL_REPO: ${{ vars.BEDROCK_SKILL_REPO }}
+          BEDROCK_SKILL_REF: ${{ vars.BEDROCK_SKILL_REF }}
+      - name: Install the app's dependencies
+        run: echo "replace with npm ci / pip install -r requirements.txt --require-hashes"
+      - name: Lint the baseline (fails on missing or unproven checks)
+        run: python -I -B "$RUNNER_TEMP/bedrock/scripts/lint_baseline.py" .
+      - name: Ready for its stage? (core checks)
+        run: python -I -B "$RUNNER_TEMP/bedrock/scripts/lint_baseline.py" . --gate --core
+      - name: Re-run every proof
+        run: python -I -B "$RUNNER_TEMP/bedrock/scripts/run_baseline.py" .
+      - name: Break-check (all on the weekly run, 5 random on pull requests)
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python -I -B "$RUNNER_TEMP/bedrock/scripts/mutate_check.py" .
+          else
+            python -I -B "$RUNNER_TEMP/bedrock/scripts/mutate_check.py" . --sample 5
+          fi
